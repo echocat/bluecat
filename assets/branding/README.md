@@ -11,7 +11,7 @@ and `site/static/` are **generated** from these sources by the `mise branding` t
 | `bluecat-logo.af`         | Affinity Designer master                 | editable master (not used by the build) |
 | `bluecat-logo-symbol.svg` | square mark only (`viewBox 0 0 182 182`) | app icon / os-release `LOGO`            |
 | `bluecat-logo.svg`        | mark + wordmark (`viewBox 0 0 838 182`)  | full logo (pixmap)                      |
-| `bluecat-logo-white.svg`  | white mark + wordmark                    | Plymouth / SDDM (dark backgrounds)      |
+| `bluecat-logo-white.svg`  | white mark + wordmark                    | Anaconda installer                     |
 
 Brand accent color: **`#006fb3`** (used for os-release `ANSI_COLOR`).
 
@@ -31,7 +31,6 @@ into `image/rootfs/`, which the build copies into the image:
 | `usr/share/icons/hicolor/{16..256}x.../apps/bluecat-logo-icon.png` | app icon (raster)                        |
 | `usr/share/pixmaps/bluecat-logo.svg` + `.png`                      | full logo pixmap                         |
 | `usr/share/bluecat/branding/plymouth-watermark.png`                | Plymouth boot splash (staged; see below) |
-| `usr/share/sddm/themes/bluecat/logo.png` + `symbol.png`            | SDDM login assets                        |
 | `site/static/social-card.png`                                      | website social sharing preview image     |
 
 The generated files are **committed** to the repository. Re-run `mise branding`
@@ -69,9 +68,12 @@ and commit the result whenever a source SVG changes.
   - We do **not** call `rpm-ostree initramfs --enable` from installer scripts.
     If the image build rebuilds initramfs manually, it must use dracut with
     OSTree support (`--add ostree`), otherwise switch-root can fail.
-- **SDDM**: the logo assets are provided under `usr/share/sddm/themes/bluecat/`.
-  Wiring a specific SDDM theme/config to display them is left as a documented
-  step, as it depends on the chosen SDDM theme.
+- **Plasma Login**: `image/rootfs/usr/share/bluecat/branding/plasmalogin.conf`
+  selects the existing `/usr/share/wallpapers/bluecat/` wallpaper package, also
+  used by the lock screen. Its light/dark images are reused without copying or
+  generating additional assets. `image/setup/stage2.d/800-rebranding` installs
+  these defaults into `/usr/lib/plasmalogin/defaults.conf` after package
+  transactions; local settings in `/etc/plasmalogin.conf` take precedence.
 - **KDE application launcher**: `image/setup/stage2.d/800-rebranding` maps the generated
   `bluecat-logo-icon.svg` to Plasma's default `start-here` / `start-here-kde`
   icon names after package transactions have completed, including Breeze theme
