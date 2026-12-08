@@ -39,7 +39,7 @@ tracked_files() {
 echo "==> Legal/trademark sanity checks"
 
 # --- 1. no firmware blobs / driver CAB committed ----------------------------
-if tracked_files | grep -Eiq '(^|/)(xow_dongle|xone_dongle)[^/]*\.bin$|\.cab$'; then
+if tracked_files | grep -Ei '(^|/)(xow_dongle|xone_dongle)[^/]*\.bin$|\.cab$' >/dev/null; then
   bad "firmware blob or .cab driver file is committed"
   tracked_files | grep -Ei '(^|/)(xow_dongle|xone_dongle)[^/]*\.bin$|\.cab$' >&2 || true
 else
@@ -47,7 +47,7 @@ else
 fi
 
 # --- 2. no proprietary vendor RPMs (e.g. Brother) committed -----------------
-if tracked_files | grep -Eiq '\.rpm$'; then
+if tracked_files | grep -Ei '\.rpm$' >/dev/null; then
   bad "an .rpm file is committed (no vendor RPMs should be in the repo)"
   tracked_files | grep -Ei '\.rpm$' >&2 || true
 else
@@ -55,7 +55,7 @@ else
 fi
 
 # --- 3. no obvious secrets --------------------------------------------------
-if tracked_files | grep -Eiq '(^|/)certs/mok\.key$|\.key$|id_rsa$|id_ed25519$'; then
+if tracked_files | grep -Ei '(^|/)certs/mok\.key$|\.key$|id_rsa$|id_ed25519$' >/dev/null; then
   bad "a private key / secret-looking file is committed"
   tracked_files | grep -Ei '(^|/)certs/mok\.key$|\.key$|id_rsa$|id_ed25519$' >&2 || true
 else
@@ -121,7 +121,7 @@ if [[ -f "${ACTIVATOR}" ]]; then
   # It must NOT write into the read-only /usr firmware tree. Ignore comment
   # lines (the activator explains in a comment why it avoids that path).
   if grep -v '^[[:space:]]*#' "${ACTIVATOR}" \
-       | grep -Eq '/usr/lib/firmware|/lib/firmware'; then
+       | grep -E '/usr/lib/firmware|/lib/firmware' >/dev/null; then
     bad "activator writes into /usr/lib/firmware or /lib/firmware (not bootc-safe)"
   else
     pass "activator does not write into /usr(/lib)/firmware"
@@ -131,7 +131,7 @@ else
 fi
 
 # --- 7d. no pre-created systemd firmware unit is committed ------------------
-if tracked_files | grep -Eiq 'xone-firmware-fetch\.service$'; then
+if tracked_files | grep -Ei 'xone-firmware-fetch\.service$' >/dev/null; then
   bad "a pre-created xone-firmware-fetch.service is committed (must be created on opt-in)"
 else
   pass "no pre-created firmware systemd unit committed"
@@ -161,7 +161,7 @@ fi
 # (e.g. `rpm-ostree initramfs --enable`). Use `dnf swap`/`dnf remove` instead.
 # Ignore comment lines (setup steps explain in comments why they avoid it).
 if grep -hv '^[[:space:]]*#' image/setup/stage1 image/setup/stage1.d/* image/setup/stage2 image/setup/stage2.d/* \
-     | grep -Eq 'rpm-ostree[[:space:]]+override[[:space:]]+remove'; then
+     | grep -E 'rpm-ostree[[:space:]]+override[[:space:]]+remove' >/dev/null; then
   bad "image setup uses 'rpm-ostree override remove' (breaks later rpm-ostree ops; use dnf swap)"
 else
   pass "no persistent 'rpm-ostree override remove' in image setup"

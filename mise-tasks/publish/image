@@ -114,7 +114,7 @@ push_image_tag() {
     --dest-compress-level=19
   )
 
-  if skopeo copy --help | grep -q -- '--dest-force-compress-format'; then
+  if skopeo copy --help | grep -- '--dest-force-compress-format' >/dev/null; then
     compression_args+=(--dest-force-compress-format)
   else
     echo "    WARNING: skopeo lacks --dest-force-compress-format; using best-effort zstd compression." >&2
