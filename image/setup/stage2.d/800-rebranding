@@ -109,7 +109,7 @@ rm -f \
   "${backgrounds_dir}/default.xml" \
   "${backgrounds_dir}/default.jxl" \
   "${backgrounds_dir}/default-dark.jxl" \
-  "${backgrounds_images_dir}"/*
+  "${backgrounds_images_dir:?}"/*
 
 ln -sf ../bluecat/backgrounds/default.xml "${backgrounds_dir}/default.xml"
 ln -sf images/default.jxl "${backgrounds_dir}/default.jxl"

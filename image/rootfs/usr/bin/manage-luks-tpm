@@ -208,7 +208,7 @@ load_crypttab_devices() {
       continue
     fi
 
-    if ! timeout 5s cryptsetup luksDump "${device}" | grep -Eq '^Version:[[:space:]]+2$'; then
+    if ! timeout 5s cryptsetup luksDump "${device}" | grep -E '^Version:[[:space:]]+2$' >/dev/null; then
       continue
     fi
 
@@ -229,7 +229,7 @@ load_crypttab_devices() {
 has_tpm2_token() {
   local device="$1"
 
-  timeout 5s cryptsetup luksDump "${device}" | grep -q 'systemd-tpm2'
+  timeout 5s cryptsetup luksDump "${device}" | grep 'systemd-tpm2' >/dev/null
 }
 
 csv_remove_tpm2_option() {
