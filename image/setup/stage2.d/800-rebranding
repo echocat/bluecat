@@ -121,3 +121,9 @@ ln -sf ../../wallpapers/unsplash_xFjAftU8lMY/contents/images/3840x2160.jxl \
 
 rm -f "${wallpapers_dir}/Default"
 ln -sf bluecat "${wallpapers_dir}/Default"
+
+echo "==> Rebranding: applying bluecat Plasma Login wallpaper defaults"
+# Apply after package transactions so distro-provided defaults cannot replace it.
+# Local administrator settings in /etc/plasmalogin.conf still take precedence.
+install -D -m 0644 /usr/share/bluecat/branding/plasmalogin.conf \
+  /usr/lib/plasmalogin/defaults.conf

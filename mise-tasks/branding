@@ -26,7 +26,6 @@ const SRC_WHITE = `${SRC_DIR}/bluecat-logo-white.svg`; // white mark + wordmark
 const OUT = "image/rootfs";
 const PIXMAPS = `${OUT}/usr/share/pixmaps`;
 const HICOLOR = `${OUT}/usr/share/icons/hicolor`;
-const SDDM_ASSETS = `${OUT}/usr/share/sddm/themes/bluecat`;
 const ISO_ANACONDA_ROOTFS = "iso/product.img";
 const SITE_STATIC = "site/static";
 // The Plymouth watermark must NOT be shipped straight into the rpm-managed
@@ -163,15 +162,7 @@ await writeFile(`${PIXMAPS}/bluecat-logo.png`, renderPng(fullSvg, 838));
 console.log("==> Plymouth watermark (staged in branding dir)");
 await writeFile(`${BRANDING}/plymouth-watermark.png`, renderPng(fullSvg, 150));
 
-// --- 4. SDDM login logo -----------------------------------------------------
-// Provide the logo as an asset; wiring a specific SDDM theme to show it is
-// documented (see docs / assets/branding/README.md). We ship the white
-// wordmark (login screens tend to be dark) plus the symbol.
-console.log("==> SDDM login logo assets");
-await writeFile(`${SDDM_ASSETS}/logo.png`, renderPng(whiteSvg, 500));
-await writeFile(`${SDDM_ASSETS}/symbol.png`, renderPng(symbolSvg, 256));
-
-// --- 5. Anaconda installer logo asset ---------------------------------------
+// --- 4. Anaconda installer logo asset ---------------------------------------
 // This path mirrors where the file lands inside the temporary product.img.
 console.log("==> Anaconda installer logo asset");
 await writeFile(
@@ -179,7 +170,7 @@ await writeFile(
   renderPng(whiteSvg, 146),
 );
 
-// --- 6. Website social sharing card -----------------------------------------
+// --- 5. Website social sharing card -----------------------------------------
 console.log("==> Website social sharing card");
 await writeFile(`${SITE_STATIC}/social-card.png`, renderPng(socialCardSvg(symbolSvg), 1200));
 

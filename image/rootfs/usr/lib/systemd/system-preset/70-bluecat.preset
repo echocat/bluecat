@@ -1,8 +1,7 @@
 enable enroll-echocat-mok.service
 enable add-flathub.service
 enable NetworkManager.service
-enable sddm.service
-enable usr-share-sddm-themes.mount
+enable plasmalogin.service
 enable containers-storage-prepare.service
 enable nix-setup.service
 enable nix-daemon.service
