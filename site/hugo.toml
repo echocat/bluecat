@@ -1,5 +1,5 @@
 baseURL = "https://bluecat.echocat.org/"
-languageCode = "en"
+locale = "en"
 title = "bluecat"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 
